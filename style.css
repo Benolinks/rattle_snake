@@ -1,0 +1,209 @@
+
+.segment {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, #ff00a0, #ff7b00);
+  border-radius: 3px;
+}
+
+.snake_name {
+  font-size: large;
+  margin-left: 12px;
+}
+
+/*  for pc  */
+
+body {
+  overflow-y: auto;   
+  overflow-x: hidden; 
+  min-height: 100vh;  
+}
+
+.all {
+  position: relative; 
+}
+
+
+.score_hub {
+  display: flex;
+  flex-direction: row;
+  gap: max(30px, 8vw);
+}
+
+.border {
+  position: absolute;
+  top: 90px;
+  left: 10px;
+  width: 320px;
+  height: 400px;
+  border: 3px solid #00ffee;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow: 0 0 10px rgb(0, 255, 238), 0 0 20px rgb(0, 255, 238),
+    inset 0 0 10px rgb(0, 255, 238);
+  overflow: hidden;
+}
+
+.border::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background: linear-gradient(
+    45deg,
+    rgba(0, 255, 255, 0.5),
+    rgb(255, 0, 255, 0.2),
+    rgb(0, 255, 204, 0.2),
+    rgb(255, 204, 0, 0.6)
+  );
+  background-size: 400%;
+  filter: blur(10px);
+  z-index: -1;
+  animation: neonMove 8s linear infinite;
+}
+
+@keyframes neonMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at center, #060606 0%, #000 100%);
+  color: #fff;
+  height: 100vh;
+  overflow: hidden;
+  font-family: "Poppins", sans-serif;
+}
+
+.score_hub {
+  margin-left: 20px;
+}
+
+#btn {
+  background-color: rgb(212, 0, 255);
+  border: none;
+  padding: 4px;
+  font-size: larger;
+  color: white;
+  border-radius: 0 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgb(2, 33, 31), 0 0 20px rgb(31, 35, 35),
+    inset 0 0 10px rgb(25, 27, 26);
+    position: absolute;
+    top: 50px;
+    left: 130px;
+}
+
+#reset {
+  position: absolute;
+  top: 520px;
+  left: 30px;
+  width: 70px;
+  background-color: rgb(255, 0, 132);
+  border: none;
+  padding: 5px;
+  font-size: larger;
+  color: white;
+  border-radius: 0 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgb(2, 33, 31), 0 0 20px rgb(31, 35, 35),
+    inset 0 0 10px rgb(25, 27, 26);
+}
+
+#reset:hover,
+#btn:hover {
+  transform: scale(1.05);
+}
+
+.control {
+  position: absolute;
+  top: 545px;
+  left: 150px;
+  display: flex;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.snake {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background-color: rgba(212, 26, 26, 0.783);
+  box-sizing: border-box;
+  top: 150px;
+  left: 150px;
+  border: none;
+  clip-path: polygon(0 0, 100% 12%, 51% 46%, 97% 82%, 0 98%, 0% 50%);
+}
+
+.food {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background-color: rgba(212, 26, 26, 0.783);
+  box-sizing: border-box;
+  top: 200px;
+  left: 200px;
+  border: none;
+}
+
+/* movement buttons */
+#up_movement {
+  transform: rotate(0deg);
+  position: absolute;
+  top: -39px;
+  left: 25px;
+clip-path: polygon(50% 0%, 100% 54%, 100% 96%, 0 99%, 1% 54%);
+  padding: 5px;
+  cursor: pointer;
+}
+
+#down_movement {
+  transform: rotate(180deg);
+  position: absolute;
+  top: 50px;
+  left: 28px;
+  clip-path: polygon(50% 0%, 100% 54%, 100% 96%, 0 99%, 1% 54%);
+  padding: 5px;
+  cursor: pointer;
+}
+
+#left_movement {
+    transform: rotate(-90deg);
+  position: absolute;
+  top: 6px;
+  left: -16px;
+clip-path: polygon(50% 0%, 100% 54%, 100% 96%, 0 99%, 1% 54%);
+ padding: 5px;
+  cursor: pointer;
+}
+
+#right_movement {
+    transform: rotate(90deg);
+  position: absolute;
+  top: 5px;
+  left: 70px;
+  clip-path: polygon(50% 0%, 100% 54%, 100% 96%, 0 99%, 1% 54%);
+  padding: 5px;
+  cursor: pointer;
+}
